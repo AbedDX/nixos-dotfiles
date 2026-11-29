@@ -12,7 +12,7 @@
     ../../../modules/baseline.nix # <-- shared config between laptop/desktop
     ../../../modules/flatpak.nix
     ../../../modules/niri.nix #     <-- niri environment
-    ../../../modules/hypr.nix #     <-- hyprland environment
+    #../../../modules/hypr.nix #     <-- hyprland environment
     #../../../modules/gnome.nix #    <-- gnome environemt
     ../../../modules/kde.nix
     #../../../modules/xfce.nix #    <-- xfce environment

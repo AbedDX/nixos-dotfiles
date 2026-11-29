@@ -9,6 +9,10 @@ let
   cfg = config.workstation.niri;
 in
 {
+  imports = [
+    inputs.noctalia-greeter.nixosModules.default
+  ];
+
   options.workstation.niri.enable = lib.mkEnableOption "Niri-based workstation environment with Noctalia Shell";
 
   config = lib.mkIf cfg.enable {
@@ -20,31 +24,61 @@ in
 
     environment.systemPackages = with pkgs; [
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default
+
       xwayland-satellite
       tokyonight-gtk-theme
       swayimg
       rose-pine-cursor
       papirus-icon-theme
-      nemo
       fuzzel
       gpu-screen-recorder
       wl-clipboard
       libsForQt5.qt5ct
       mpvpaper
+      gvfs
     ];
 
-    services.greetd = {
+    # Declarative Noctalia Greeter (/var/lib/noctalia-greeter/greeter.toml)
+    services.displayManager.noctalia-greeter = {
       enable = true;
+      passwordless-sync-users = [ "abeddx" ];
       settings = {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session";
-          user = "greeter";
+        session.default = "niri";
+        user.default = "abeddx";
+
+        appearance = {
+          scheme = "Synced";
+          theme_mode = "dark";
+          password_style = "default";
+          hide_logo = true;
+          power_buttons_position = "bottom-right";
+          scheme_selector_position = "top-right";
         };
 
-        initial_session = {
-          command = "niri-session";
-          user = "abeddx";
+        clock = {
+          enabled = true;
+          position = "above-panel";
+          time_format = "{:%H:%M}";
+          date_format = "%A, %x";
+          time_font_size = 48;
+          date_font_size = 14;
         };
+
+        cursor = {
+          theme = "BreezeX-RosePine-Linux";
+          size = 24;
+          path = pkgs.rose-pine-cursor;
+        };
+        
+        keyboard = {
+          layout = config.services.xserver.xkb.layout;
+          variant = config.services.xserver.xkb.variant;
+          numlock = true;
+        };
+
+        idle.timeout = 300;
       };
     };
   };

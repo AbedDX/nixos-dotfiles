@@ -1,0 +1,25 @@
+schema_version = 1
+
+[browser]
+view_mode = "list"
+show_hidden = false
+show_preview = true
+preview_width = 320
+activation_mode = "double_click"
+typing_mode = "search"
+drop_action = "menu"
+switch_to_new_tab = true
+confirm_permanent_deletion = true
+restore_last_window = false
+compact_menus = true
+show_close_buttons = true
+background_opacity = 0.85
+corner_radius_scale = 1.0
+sort_by = "name"
+directories_first = true
+hidden_last = false
+terminal_command = "ghostty"
+show_sidebar = true
+show_drives = true
+show_network = true
+thumbnail_policy = "local"

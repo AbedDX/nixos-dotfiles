@@ -79,7 +79,7 @@ layout {
     }
 }
 
-spawn-at-startup "noctalia-shell"
+spawn-at-startup "noctalia"
 
 hotkey-overlay {
      skip-at-startup
@@ -143,7 +143,7 @@ window-rule {
     match app-id="signal"
     match app-id="codium"
     match app-id="com.mitchellh.ghostty"
-    match app-id=r#"nemo$"#
+    match app-id=r#"(?i)luciole"#
     match app-id="steam"
     opacity 0.85
     draw-border-with-background false
@@ -161,13 +161,6 @@ window-rule {
     clip-to-geometry true
 }
 
-window-rule {
-    match app-id=r#"nemo$"#
-    default-column-width { fixed 1000; }
-    default-window-height { fixed 900; }
-    open-floating true
-    default-floating-position x=0 y=14.5 relative-to="top"
-}
 
 window-rule {
     match app-id="org.jellyfin.JellyfinDesktop"
@@ -185,6 +178,7 @@ window-rule {
 binds {
     
     Mod+T hotkey-overlay-title="Open Terminal: ghostty" { spawn "ghostty"; }
+    Mod+E hotkey-overlay-title="File Manager: luciole" { spawn "luciole"; }
     Mod+Space hotkey-overlay-title="Noctalia: Launcher" { spawn-sh "noctalia-shell ipc call launcher toggle"; }
     Mod+D hotkey-overlay-title="Noctalia: Launcher" { spawn-sh "fuzzel"; }
     Mod+S hotkey-overlay-title="Noctalia: Control Center" { spawn-sh "noctalia-shell ipc call controlCenter toggle"; }

@@ -15,10 +15,20 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/legacy-v4";
+     noctalia = {
+      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+};
 
     agenix = {
       url = "github:ryantm/agenix";
@@ -36,7 +46,7 @@
 
     tailscale = {
     url = "github:nixos/nixpkgs/nixos-unstable";
-  };
+    };
   };
 
   outputs =
@@ -47,6 +57,8 @@
       home-managerU,
       home-managerS,
       noctalia,
+      noctalia-greeter,
+      luciole,
       agenix,
       nixvim,
       flatpaks,

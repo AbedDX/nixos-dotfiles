@@ -46,6 +46,8 @@ in
     "niri/noctalia.kdl".source = ../config/niri/noctalia.kdl;
     "ghostty/config".source = ../config/ghostty/tokyo-night.ghostty;
     "noctalia/settings.json".source = ../config/noctalia/settings.json;
+    "noctalia/settings.toml".source = ../config/noctalia/settings.toml;
+    "luciole/config.toml".source = ../config/noctalia/luciole/config.toml;
 
   };
 
