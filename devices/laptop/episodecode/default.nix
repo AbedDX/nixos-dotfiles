@@ -31,7 +31,6 @@
   # kernel
   boot.kernelParams = ["mem_sleep_default=deep"];
 
-
   workstation = {
     baseline = {
       enable = true;              # enable baseline config

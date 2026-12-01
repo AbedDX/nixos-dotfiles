@@ -16,7 +16,19 @@ in
   options.workstation.niri.enable = lib.mkEnableOption "Niri-based workstation environment with Noctalia Shell";
 
   config = lib.mkIf cfg.enable {
-    programs.niri.enable = true;
+    programs.niri = {
+      enable = true;
+      package = pkgs.niri.overrideAttrs (old: {
+        postFixup = (old.postFixup or "") + ''
+          if [ -f "$out/bin/niri-session" ]; then
+            substituteInPlace "$out/bin/niri-session" \
+              --replace-warn \
+                "systemctl --user import-environment" \
+                "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SEAT XDG_VTNR 2>/dev/null"
+          fi
+        '';
+      });
+    };
 
     qt = {
       enable = true;
@@ -71,11 +83,15 @@ in
           size = 24;
           path = pkgs.rose-pine-cursor;
         };
-        
+
         keyboard = {
           layout = config.services.xserver.xkb.layout;
           variant = config.services.xserver.xkb.variant;
-          numlock = true;
+          numlock = false;
+        };
+
+        output = {
+          use_synced_settings = true;
         };
 
         idle.timeout = 300;
