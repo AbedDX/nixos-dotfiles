@@ -22,6 +22,7 @@
     ../../../modules/virtualization.nix
     ../../../modules/polkit.nix
     ../../../modules/displaylink.nix
+    ../../../modules/zram.nix
   ];
 
   # hostname
@@ -40,6 +41,10 @@
         apps = true;              # enable common desktop applications
       };
     }; 
+    zram = {
+      enable = true;              # enable zstd zram swap + sysctl tuning
+      memoryPercent = 100;         # x zram pool = x% of RAM
+    };
     nixvim.enable = true;         # enable nixvim configuration
     niri.enable = true;           # change to a different profile if you want
     kde.enable= false;
