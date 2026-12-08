@@ -5,10 +5,10 @@ order = [ "default" ]
     background_opacity = 0.79999998211860657
     center = [ "workspaces", "notifications" ]
     contact_shadow = true
-    end = [ "clipboard", "clock", "volume", "brightness", "battery", "control-center", "session" ]
+    end = [ "clipboard", "clock", "volume", "brightness", "battery", "session" ]
     layer = "top"
     scale = 1.1000000089406967
-    start = [ "launcher", "wallpaper", "weather", "sysmon", "network", "media", "widget" ]
+    start = [ "control-center", "launcher", "wallpaper", "weather", "sysmon", "network", "media", "widget" ]
     thickness = 40
 
 [calendar]
@@ -19,7 +19,14 @@ show_events_card = false
 [desktop_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000006" ]
+widget_order = [
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007",
+    "desktop-widget-0000000000000008",
+    "desktop-widget-0000000000000009",
+    "desktop-widget-000000000000000a",
+    "desktop-widget-000000000000000b"
+]
 
     [desktop_widgets.grid]
     cell_size = 16
@@ -70,7 +77,7 @@ widget_order = [ "desktop-widget-0000000000000006" ]
     box_height = 128.0
     box_width = 192.0
     cx = 139.0
-    cy = 192.0
+    cy = 128.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -83,6 +90,89 @@ widget_order = [ "desktop-widget-0000000000000006" ]
         font_family = "Unifont"
         shadow = true
         show_seconds = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 144.0
+    box_width = 256.0
+    cx = 192.0
+    cy = 152.0
+    output = "DVI-I-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        background = false
+        font_family = "Unifont"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000008]
+    box_height = 128.0
+    box_width = 256.0
+    cx = 184.0
+    cy = 208.0
+    output = "DVI-I-1"
+    placement_height = 1440.0
+    placement_width = 3440.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000008.settings]
+        background = false
+        color = "on_surface"
+        font_family = "Unifont"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000009]
+    box_height = 384.0
+    box_width = 512.0
+    cx = 320.0
+    cy = 1232.0
+    output = "DVI-I-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000009.settings]
+        album_art_background = false
+        audio_visualizer = true
+        background = false
+
+    [desktop_widgets.widget.desktop-widget-000000000000000a]
+    box_height = 384.0
+    box_width = 512.0
+    cx = 312.0
+    cy = 1168.0
+    output = "DVI-I-1"
+    placement_height = 1440.0
+    placement_width = 3440.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000a.settings]
+        album_art_background = false
+        audio_visualizer = true
+        background = true
+        background_opacity = 0.0
+        hide_when_no_media = true
+
+    [desktop_widgets.widget.desktop-widget-000000000000000b]
+    box_height = 144.0
+    box_width = 336.0
+    cx = 203.0
+    cy = 640.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000b.settings]
+        album_art_background = false
+        audio_visualizer = true
+        background = true
+        background_opacity = 0.0
+        hide_when_no_media = true
 
 [dock]
 active_monitor_only = true
@@ -110,7 +200,9 @@ widget_order = [
     "lockscreen-login-box@DVI-I-2",
     "lockscreen-login-box@DVI-I-1",
     "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000001"
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-login-box@DVI-I-3",
+    "lockscreen-login-box@DVI-I-4"
 ]
 
     [lockscreen_widgets.grid]
@@ -159,6 +251,64 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1720.0
+    cy = 1258.0
+    output = "DVI-I-3"
+    placement_height = 1440.0
+    placement_width = 3440.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-4"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DVI-I-4"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-4".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -232,6 +382,7 @@ lang = ""
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
+settings_window_translucent = true
 umbriel_audio_provider_enabled = true
 umbriel_overview_close_on_launch_enabled = true
 umbriel_overview_type_to_launch_enabled = true
@@ -290,6 +441,7 @@ enabled = false
 [widget.control-center]
 custom_image = "/home/abeddx/.dotfiles/config/icons/nix-icon.svg"
 glyph = "settings-code"
+scale = 1.5
 
 [widget.media]
 art_size = 18
