@@ -55,7 +55,7 @@ in
     # Declarative Noctalia Greeter (/var/lib/noctalia-greeter/greeter.toml)
     services.displayManager.noctalia-greeter = {
       enable = true;
-      passwordless-sync-users = [ "abeddx" ];
+      passwordlessSyncUsers = [ "abeddx" ];
       settings = {
         session.default = "niri";
         user.default = "abeddx";
@@ -67,6 +67,10 @@ in
           hide_logo = true;
           power_buttons_position = "bottom-right";
           scheme_selector_position = "top-right";
+          wallpaper = {
+            fill_color = "#000000";
+            fill_mode = "crop";
+          };
         };
 
         clock = {

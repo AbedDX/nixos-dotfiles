@@ -32,6 +32,29 @@ in
       kernelModules = [ "uvcvideo" ];
     };
 
+    systemd.paths.clean-boot-label = {
+      wantedBy = [ "multi-user.target" ];
+      pathConfig = {
+        PathChanged = "/boot/loader/entries";
+        TriggerLimitIntervalSec = "0";
+      };
+    };
+
+    systemd.services.clean-boot-label = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "local-fs.target" "boot.mount" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "clean-boot-label" ''
+          shopt -s nullglob
+          files=(/boot/loader/entries/nixos-*.conf)
+          if [ "''${#files[@]}" -eq 1 ]; then
+            ${pkgs.gnused}/bin/sed -i -e 's/^title .*/title NixOS/' -e '/^version /d' "''${files[0]}"
+          fi
+        '';
+      };
+    };
+
     hardware.enableAllFirmware = true;
 
     networking.networkmanager.enable = true;

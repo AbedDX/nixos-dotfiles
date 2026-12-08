@@ -3,9 +3,6 @@
 let
   cfg = config.workstation.displaylink;
 
-  driverUrl = "https://www.synaptics.com/sites/default/files/exe_files/2025-09/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.2-EXE.zip";
-
-  driverHash = "sha256-JQO7eEz4pdoPkhcn9tIuy5R4KyfsCniuw6eXw/rLaYE=";
 in
 {
   options.workstation.displaylink.enable =
@@ -14,16 +11,16 @@ in
   config = lib.mkIf cfg.enable {
 
     nixpkgs.overlays = [
-      (final: prev: {
-        displaylink = prev.displaylink.overrideAttrs (_old: {
-          src = builtins.fetchurl {
-            url = driverUrl;
-            name = "displaylink-620.zip";
-            sha256 = driverHash;
-          };
-        });
-      })
-    ];
+    (_final: prev: {
+      displaylink = prev.displaylink.overrideAttrs (_old: {
+        src = prev.requireFile {
+          name = "displaylink-630.zip";
+          url = "https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu";
+          sha256 = "1670rhm39pqkmfy8kawwx3c79w7y6rd1pkhm698hq1i7fmn8asbj";
+        };
+      });
+    })
+  ];
       
     # required for DisplayLink
     services.xserver.videoDrivers = [ "displaylink" "modesetting" ];

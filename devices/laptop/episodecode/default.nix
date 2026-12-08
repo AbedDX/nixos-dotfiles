@@ -11,10 +11,11 @@
     ./hardware-configuration.nix
     ../../../modules/baseline.nix # <-- shared config between laptop/desktop
     ../../../modules/flatpak.nix
-    ../../../modules/niri.nix #     <-- niri environment
+    #../../../modules/niri.nix #     <-- niri environment
+    ../../../modules/umbriel.nix
     #../../../modules/hypr.nix #     <-- hyprland environment
     #../../../modules/gnome.nix #    <-- gnome environemt
-    ../../../modules/kde.nix
+    ##../../../modules/kde.nix
     #../../../modules/xfce.nix #    <-- xfce environment
     ../../../modules/nixvim.nix
     ../../../modules/packages.nix
@@ -46,8 +47,8 @@
       memoryPercent = 100;         # x zram pool = x% of RAM
     };
     nixvim.enable = true;         # enable nixvim configuration
-    niri.enable = true;           # change to a different profile if you want
-    kde.enable= false;
+    # niri.enable = false;           # change to a different profile if you want
+    # kde.enable = false;
     polkit.enable = true;
     yazi.enable = true;           # yazi
     displaylink.enable = true;     # displaylink 
@@ -68,6 +69,7 @@
   # workstation.gnome.enable = true;
   # workstation.kde.enable = true;
   # workstation.xfce.enable = true;
+  workstation.umbriel.enable =true;
 
   services.fprintd.enable = true;
 

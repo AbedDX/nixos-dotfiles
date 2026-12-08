@@ -68,7 +68,7 @@ widget_order = [ "desktop-widget-0000000000000006" ]
 
     [desktop_widgets.widget.desktop-widget-0000000000000006]
     box_height = 128.0
-    box_width = 208.0
+    box_width = 192.0
     cx = 139.0
     cy = 192.0
     output = "eDP-1"
@@ -121,11 +121,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 1280.0
+    cx = 1720.0
     cy = 1321.0
     output = "DVI-I-1"
     placement_height = 1440.0
-    placement_width = 2560.0
+    placement_width = 3440.0
     rotation = 0.0
     type = "login_box"
 
@@ -150,11 +150,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DVI-I-2"]
     box_height = 196.0
     box_width = 720.0
-    cx = 1720.0
+    cx = 1280.0
     cy = 1321.0
     output = "DVI-I-2"
     placement_height = 1440.0
-    placement_width = 3440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "login_box"
 
@@ -207,8 +207,8 @@ widget_order = [
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 128.0
-    box_width = 240.0
-    cx = 163.0
+    box_width = 192.0
+    cx = 139.0
     cy = 192.0
     output = "eDP-1"
     placement_height = 768.0
@@ -224,7 +224,7 @@ widget_order = [
 wallpaper_dir = "/home/abeddx/Pictures/Wallpapers"
 
 [plugins]
-enabled = [ "quantinium/competitive-programming-contest-tracker", "noctalia/wallpaper_depth", "nirusaki/clearclock" ]
+enabled = []
 
 [shell]
 font_family = "Inter Display ExtraBold"
@@ -232,6 +232,9 @@ lang = ""
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
     [shell.greeter_sync]
     auto_sync = true
@@ -239,7 +242,7 @@ polkit_agent = true
 
     [shell.launcher]
     app_grid = true
-    pinned = [ "codium" ]
+    pinned = [ "codium", "dev.noctalia.luciole" ]
 
     [shell.panel]
     borders = false
@@ -252,16 +255,22 @@ polkit_agent = true
 
 [theme]
 builtin = "Tokyo-Night"
+community_palette = "Oxocarbon"
 mode = "dark"
+pure_black_dark = true
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "niri", "qt" ]
+
 [wallpaper]
+fill_color = "#000000"
 fill_mode = "stretch"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/abeddx/Pictures/Wallpapers/wallhaven_3z6ylv.jpg"
+    path = "/home/abeddx/Pictures/Wallpapers/1185563.jpg"
 
     [wallpaper.last]
     path = "/home/abeddx/Pictures/Wallpapers/1185563.jpg"
@@ -279,6 +288,7 @@ transition_on_startup = true
 enabled = false
 
 [widget.control-center]
+custom_image = "/home/abeddx/.dotfiles/config/icons/nix-icon.svg"
 glyph = "settings-code"
 
 [widget.media]

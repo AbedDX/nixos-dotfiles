@@ -1,0 +1,257 @@
+
+[include]
+files = []
+
+[include.optional]
+files = []
+
+[general]
+autostart = ["noctalia"]
+xwayland = true
+
+# ==============================================================================
+# Outputs
+[output."eDP-1"]
+mode = "1366x768@60.00"
+scale = 1
+position = [3440, 0]
+
+[output."Acer Technologies X34 GS 0x209014C2"]
+mode = "3440x1440@60.00"
+scale = 1
+position = [0, 0]
+
+[output."Acer Technologies XB273U V3 S422074024205"]
+mode = "2560x1440@60.00"
+scale = 1
+position = [-2560, 0]
+
+# ==============================================================================
+# Workspaces
+[[workspace]]
+name = "1"
+output = "Acer Technologies X34 GS 0x209014C2"
+
+[[workspace]]
+name = "2"
+output = "Acer Technologies X34 GS 0x209014C2"
+
+[[workspace]]
+name = "3"
+output = "Acer Technologies X34 GS 0x209014C2"
+
+[[workspace]]
+name = "4"
+output = "Acer Technologies X34 GS 0x209014C2"
+
+# ==============================================================================
+# Appearance
+[appearance.blur]
+radius = 3
+
+# ==============================================================================
+# Input
+[input.keyboard]
+layout = "fi"
+variant = "nodeadkeys"
+numlock_toggle = false
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+accel_profile = "adaptive"
+scroll_method = "two_finger"
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+
+[hot_corners.top_left]
+enabled = false
+
+# ==============================================================================
+# Layout
+[layout]
+mode = "scrolling"
+gap = 12
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_on_overview_select = false
+
+# ==============================================================================
+# Keybinds
+[keybinds]
+# Launcher & Session
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+T" = { action = "spawn ghostty", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+D" = { action = "spawn fuzzel", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", allow_when_locked = true, repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+
+# Apps
+"Mod+Z" = { action = "spawn flatpak run app.zen_browser.zen", repeat = false }
+"Mod+X" = { action = "spawn codium", repeat = false }
+"Mod+Shift+S" = { action = "spawn /run/current-system/sw/bin/signal-desktop", repeat = false }
+"Mod+N" = { action = "spawn ghostty -e nvim", repeat = false }
+"Mod+Y" = { action = "spawn ghostty -e yazi", repeat = false }
+"Mod+Shift+B" = { action = "spawn ghostty -e btop", repeat = false }
+
+# Media, Volume, Brightness & Hardware Keys
+"Ctrl+Alt+Space" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"Ctrl+Alt+Left" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"Ctrl+Alt+Right" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86WLAN" = { action = "spawn noctalia msg wifi-toggle", allow_when_locked = true, repeat = false }
+"XF86Display" = { action = "spawn noctalia msg power-profile-cycle", allow_when_locked = true, repeat = false }
+
+# Window Management & Focus
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+
+# Layout & Floating
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+
+# Workspaces & Scratchpad
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next"
+
+# ==============================================================================
+# Window Rules
+[[window_rule]]
+corner_radius = 12
+blur = true
+
+[[window_rule]]
+match.app_id = "zen$"
+corner_radius = 8
+default_maximize = true
+opacity = 0.95
+
+[[window_rule]]
+match.app_id = "^discord$"
+opacity = 0.95
+
+[[window_rule]]
+match.app_id = "^feishin$"
+corner_radius = 8
+default_workspace = "4"
+default_maximize = true
+opacity = 0.75
+
+[[window_rule]]
+match.app_id = "^com\\.libretro\\.RetroArch$"
+default_floating = true
+default_position = { x = 168, y = 96, anchor = "top_left" }
+
+# Opacity rules
+[[window_rule]]
+match.app_id = "Bitwarden$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^signal$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^codium$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^com\\.mitchellh\\.ghostty$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^steam$"
+opacity = 0.85
+
+# Block screen capture on sensitive windows
+[[window_rule]]
+match.app_id = "^org\\.keepassxc\\.KeePassXC$"
+block_capture = true
+
+[[window_rule]]
+match.app_id = "^org\\.gnome\\.World\\.Secrets$"
+block_capture = true
+
+# Float Bitwarden near top
+[[window_rule]]
+
+match.app_id = "^Bitwarden$"
+block_capture = true
+default_floating = true
+default_position = { x = 0, y = 15, anchor = "top" }
+
+# Noctalia popups & pickers
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# ==============================================================================
+# Layer Rules
+[[layer_rule]]
+match.namespace = "^noctalia-wallpaper"
+blur = false
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
