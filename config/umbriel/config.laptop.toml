@@ -8,6 +8,7 @@ files = ["/home/abeddx/.config/umbriel/noctalia.toml"]
 [general]
 autostart = ["noctalia"]
 xwayland = true
+show_cheatsheet = false
 
 # ==============================================================================
 # Outputs
