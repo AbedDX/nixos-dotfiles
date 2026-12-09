@@ -3,7 +3,7 @@
 files = []
 
 [include.optional]
-files = []
+files = ["/home/abeddx/.config/umbriel/noctalia.toml"]
 
 [general]
 autostart = ["noctalia"]

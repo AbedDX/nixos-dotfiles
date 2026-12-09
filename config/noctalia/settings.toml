@@ -137,6 +137,7 @@ widget_order = [
         album_art_background = false
         audio_visualizer = true
         background = false
+        hide_when_no_media = true
 
     [desktop_widgets.widget.desktop-widget-000000000000000a]
     box_height = 384.0
@@ -379,6 +380,8 @@ enabled = []
 [shell]
 font_family = "Inter Display ExtraBold"
 lang = ""
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 settings_window_translucent = true
 umbriel_audio_provider_enabled = true
@@ -411,7 +414,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "qt" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "qt", "umbriel" ]
 
 [wallpaper]
 fill_color = "#000000"
