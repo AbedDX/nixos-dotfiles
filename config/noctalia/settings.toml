@@ -8,7 +8,7 @@ order = [ "default" ]
     end = [ "clipboard", "clock", "volume", "brightness", "battery", "session" ]
     layer = "top"
     scale = 1.1000000089406967
-    start = [ "control-center", "launcher", "wallpaper", "weather", "sysmon", "network", "media", "widget" ]
+    start = [ "control-center", "launcher", "wallpaper", "weather", "sysmon", "network", "media", "widget", "widget_2" ]
     thickness = 40
 
 [calendar]
@@ -23,8 +23,6 @@ widget_order = [
     "desktop-widget-0000000000000006",
     "desktop-widget-0000000000000007",
     "desktop-widget-0000000000000008",
-    "desktop-widget-0000000000000009",
-    "desktop-widget-000000000000000a",
     "desktop-widget-000000000000000b"
 ]
 
@@ -375,7 +373,7 @@ widget_order = [
 wallpaper_dir = "/home/abeddx/Pictures/Wallpapers"
 
 [plugins]
-enabled = []
+enabled = [ "adam-gassem/pomodoro-heatmap" ]
 
 [shell]
 avatar_path = "/home/abeddx/.dotfiles/pics/pfps/Abeddx.png"
@@ -453,6 +451,7 @@ scale = 1.5
 [widget.media]
 art_size = 18
 circular_album_art = true
+enabled = false
 hide_artist = true
 hide_when_idle = true
 hide_when_no_media = true
@@ -476,6 +475,9 @@ peek = true
 
 [widget.widget]
 type = "piero-93/thinkpad-fan:widget"
+
+[widget.widget_2]
+type = "adam-gassem/pomodoro-heatmap:widget"
 
 [widget.workspaces]
 active_pill_size = 2.1000000000000001
