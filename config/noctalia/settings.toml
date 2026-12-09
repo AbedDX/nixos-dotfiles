@@ -378,6 +378,7 @@ wallpaper_dir = "/home/abeddx/Pictures/Wallpapers"
 enabled = []
 
 [shell]
+avatar_path = "/home/abeddx/.dotfiles/pics/pfps/Abeddx.png"
 font_family = "Inter Display ExtraBold"
 lang = ""
 niri_overview_close_on_launch_enabled = true
@@ -407,7 +408,8 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.screenshot]
     confirm_region = true
-    directory = "/home/abeddx/Pictures/Wallpapers"
+    directory = "/home/abeddx/Pictures/Screenshots"
+    region_dim_opacity = 0.63999998569488525
 
 [theme]
 builtin = "Tokyo-Night"
