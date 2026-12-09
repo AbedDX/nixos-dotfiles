@@ -379,8 +379,6 @@ enabled = []
 [shell]
 font_family = "Inter Display ExtraBold"
 lang = ""
-niri_overview_close_on_launch_enabled = true
-niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 settings_window_translucent = true
 umbriel_audio_provider_enabled = true
@@ -413,7 +411,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "niri", "qt" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "qt" ]
 
 [wallpaper]
 fill_color = "#000000"
