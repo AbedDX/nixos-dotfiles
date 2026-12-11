@@ -33,14 +33,6 @@
   # kernel
   boot.kernelParams = ["mem_sleep_default=deep"];
 
-  systemd.sleep.extraConfig = ''
-  AllowHibernation=no
-  AllowHybridSleep=no
-  AllowSuspendThenHibernate=no '';
-  
-  services.udev.extraRules = ''
-  ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{class}=="0x0c0330", ATTR{power/wakeup}="disabled"'';
-
   workstation = {
     baseline = {
       enable = true;              # enable baseline config
