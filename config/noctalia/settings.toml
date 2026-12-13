@@ -191,6 +191,7 @@ auto_locate = false
 [lockscreen]
 blurred_desktop = true
 edge_smoothness = 0.2799999937415123
+tint_color = "#000000"
 
 [lockscreen_widgets]
 enabled = true
@@ -393,7 +394,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.launcher]
     app_grid = true
-    pinned = [ "codium", "dev.noctalia.luciole" ]
+    pinned = [ "codium", "dev.noctalia.luciole", "com.mitchellh.ghostty" ]
 
     [shell.panel]
     borders = false

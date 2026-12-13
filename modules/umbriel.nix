@@ -54,7 +54,7 @@ in
           scheme_selector_position = "top-right";
           wallpaper = {
             fill_color = "#000000";
-            fill_mode = "crop";
+            fill_mode = "fit";
           };
         };
 

@@ -5,6 +5,7 @@ power_buttons_position = "bottom-right"
 scheme = "Synced"
 scheme_selector_position = "top-right"
 theme_mode = "dark"
+fill_color = "#000000"
 
 [clock]
 date_font_size = 14
@@ -15,6 +16,6 @@ time_font_size = 48
 time_format = "{:%H:%M}"
 
 [cursor]
-path = "/nix/store/np7yda2aigb4yakn6v8s9509c0r78pd9-rose-pine-cursor-1.1.0"
+path = ""
 size = 24
 theme = "BreezeX-RosePine-Linux"
