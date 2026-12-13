@@ -214,7 +214,7 @@ match.app_id = "^codium$"
 opacity = 0.85
 
 [[window_rule]]
-match.app_id = "^com\\.mitchellh\\.ghostty$"
+match.app_id = "^com.mitchellh.ghostty$"
 opacity = 0.85
 
 [[window_rule]]
