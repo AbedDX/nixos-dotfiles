@@ -85,7 +85,7 @@ center_on_overview_select = false
 # Keybinds
 [keybinds]
 # Launcher & Session
-"Mod" = "spawn noctalia msg panel-toggle launcher, repeat = false "
+"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+T" = { action = "spawn ghostty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+D" = { action = "spawn fuzzel", repeat = false }
