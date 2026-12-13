@@ -1,0 +1,20 @@
+[appearance]
+hide_logo = false
+password_style = "default"
+power_buttons_position = "bottom-right"
+scheme = "Synced"
+scheme_selector_position = "top-right"
+theme_mode = "dark"
+
+[clock]
+date_font_size = 14
+date_format = "%A, %x"
+enabled = true
+position = "above-panel"
+time_font_size = 48
+time_format = "{:%H:%M}"
+
+[cursor]
+path = "/nix/store/np7yda2aigb4yakn6v8s9509c0r78pd9-rose-pine-cursor-1.1.0"
+size = 24
+theme = "BreezeX-RosePine-Linux"
