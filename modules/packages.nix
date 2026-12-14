@@ -47,7 +47,6 @@ let
     gcc
     rustlings
     distrobox
-    nodejs
   ];
 
   appsPackages = with pkgs; [
@@ -80,10 +79,5 @@ in
       (lib.optionals cfg.tools toolsPackages)
       ++ (lib.optionals cfg.dev devPackages)
       ++ (lib.optionals cfg.apps appsPackages);
-    
-    programs.direnv = lib.mkIf cfg.dev {
-      enable = true;
-      nix-direnv.enable = true;
-    };
   };
 }
