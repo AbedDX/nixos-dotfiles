@@ -6,7 +6,24 @@ files = []
 files = ["/home/abeddx/.config/umbriel/noctalia.toml"]
 
 [general]
-autostart = ["noctalia"]
+autostart = [
+    "noctalia",
+    '''sh -c '
+    last=""
+    while true; do
+      state=$(awk "{print \$2}" /proc/acpi/button/lid/*/state)
+      if [ "$state" != "$last" ]; then
+        if [ "$state" = "closed" ]; then
+          umbriel msg output-disable eDP-1
+        else
+          umbriel msg output-enable eDP-1
+        fi
+        last="$state"
+      fi
+      sleep 1
+    done
+  ' ''',
+]
 xwayland = true
 show_cheatsheet = false
 
@@ -20,6 +37,7 @@ position = [3440, 0]
 [output."Acer Technologies X34 GS 0x209014C2"]
 mode = "3440x1440@60.00"
 scale = 1
+focus_at_startup = true
 position = [0, 0]
 
 [output."Acer Technologies XB273U V3 S422074024205"]
@@ -126,10 +144,10 @@ center_on_overview_select = false
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
 
-"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Left" = "window-move-or-output-left" #"column-move-left"
 "Mod+Ctrl+Down" = "window-move-down"
 "Mod+Ctrl+Up" = "window-move-up"
-"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+Right" = "window-move-or-output-right" #"column-move-right"
 
 # Layout & Floating
 "Mod+R" = "window-cycle-primary-extent"
@@ -145,20 +163,14 @@ center_on_overview_select = false
 "Mod+3" = "workspace-switch 3"
 "Mod+4" = "workspace-switch 4"
 "Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+
 
 "Mod+Shift+1" = "window-move-to-workspace 1"
 "Mod+Shift+2" = "window-move-to-workspace 2"
 "Mod+Shift+3" = "window-move-to-workspace 3"
 "Mod+Shift+4" = "window-move-to-workspace 4"
 "Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
+
 
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = "scratchpad-toggle"
@@ -176,7 +188,6 @@ center_on_overview_select = false
 corner_radius = 12
 blur = true
 opacity = 0.85
-
 
 [[window_rule]]
 match.app_id = "zen$"
