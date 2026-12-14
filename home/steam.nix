@@ -3,7 +3,6 @@
 {
   home.username = "abeddx";
   home.homeDirectory = "/home/abeddx";
-  home.stateVersion = "25.11";
   programs.home-manager.enable = true;
 
   programs.bash.initExtra = ''
