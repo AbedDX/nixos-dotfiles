@@ -33,6 +33,17 @@
   # kernel
   boot.kernelParams = ["mem_sleep_default=deep"];
 
+  nix.settings = {
+    substituters = [
+      "https://cache.nixos.org"
+      "https://noctalia.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   workstation = {
     baseline = {
       enable = true;              # enable baseline config

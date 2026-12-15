@@ -17,17 +17,14 @@
 
      noctalia = {
       url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     luciole = {
       url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
 };
 
     agenix = {
