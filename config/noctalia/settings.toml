@@ -2,7 +2,7 @@
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.79999998211860657
+    background_opacity = 0.7999999821186066
     center = [ "workspaces", "notifications" ]
     contact_shadow = true
     end = [ "clipboard", "nix-monitor", "bar", "clock", "volume", "brightness", "battery", "session" ]
@@ -407,7 +407,7 @@ wallpaper_dir = "/home/abeddx/Pictures/Wallpapers"
 update_command = "cd ~/.dotfiles && nix flake update --commit-lock-file && sudo nixos-rebuild switch --flake .#episodecode"
 
 [plugins]
-enabled = [ "adam-gassem/pomodoro-heatmap", "avivbintangaringga/nix-monitor" ]
+enabled = [ "adam-gassem/pomodoro-heatmap", "avivbintangaringga/nix-monitor", "crian/layout-workspaces" ]
 
 [shell]
 avatar_path = "/home/abeddx/.dotfiles/pics/pfps/Abeddx.png"
@@ -441,7 +441,7 @@ umbriel_overview_type_to_launch_enabled = true
     [shell.screenshot]
     confirm_region = true
     directory = "/home/abeddx/Pictures/Screenshots"
-    region_dim_opacity = 0.63999998569488525
+    region_dim_opacity = 0.6399999856948853
 
 [theme]
 builtin = "Tokyo-Night"
@@ -538,5 +538,9 @@ type = "piero-93/thinkpad-fan:widget"
 type = "adam-gassem/pomodoro-heatmap:widget"
 
 [widget.workspaces]
-active_pill_size = 2.1000000000000001
+active_pill_size = 1.0
+anchor = true
 focused_output_only = true
+hide_when_empty = true
+interactive = false
+style = "focus_hint"

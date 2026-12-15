@@ -45,23 +45,6 @@ mode = "2560x1440@60.00"
 scale = 1
 position = [-2560, 0]
 
-# ==============================================================================
-# Workspaces
-[[workspace]]
-name = "1"
-output = "Acer Technologies X34 GS 0x209014C2"
-
-[[workspace]]
-name = "2"
-output = "Acer Technologies X34 GS 0x209014C2"
-
-[[workspace]]
-name = "3"
-output = "Acer Technologies X34 GS 0x209014C2"
-
-[[workspace]]
-name = "4"
-output = "Acer Technologies X34 GS 0x209014C2"
 
 # ==============================================================================
 # Appearance
@@ -157,19 +140,15 @@ center_on_overview_select = false
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
 
-# Workspaces & Scratchpad
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Alt+Up" = "workspace-previous"
+"Mod+Alt+Down" = "workspace-next"
 
-
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+Up" = "window-move-to-workspace-previous"
+"Mod+Shift+Down" = "window-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
 
 
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
