@@ -91,7 +91,7 @@ enabled = false
 # ==============================================================================
 # Layout
 [layout]
-mode = "scrolling"
+mode = "scrolling"  # "scrolling", "dwindle", "master", or "stacking"
 gap = 12
 extent_presets = [0.33333, 0.5, 0.66667]
 
