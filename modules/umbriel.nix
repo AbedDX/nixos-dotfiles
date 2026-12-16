@@ -79,10 +79,6 @@ in
           numlock = false;
         };
 
-        output = {
-          use_synced_settings = true;
-        };
-
         idle.timeout = 300;
       };
     };
