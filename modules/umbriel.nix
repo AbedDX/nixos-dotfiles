@@ -82,5 +82,12 @@ in
         idle.timeout = 300;
       };
     };
+    security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+    if (action.id == "org.noctalia.greeter.sync-appearance" && subject.user == "abeddx") {
+      return polkit.Result.YES;
+      }
+      });
+    '';
   };
 }
