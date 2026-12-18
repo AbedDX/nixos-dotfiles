@@ -116,7 +116,8 @@ center_on_overview_select = false
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 "XF86WLAN" = { action = "spawn noctalia msg wifi-toggle", allow_when_locked = true, repeat = false }
-"XF86Display" = { action = "spawn noctalia msg power-profile-cycle", allow_when_locked = true, repeat = false }
+"XF86Display" = { action = '''spawn sh -c 'if umbriel outputs | awk "/^[^ ]/{ext=(\$1 != \"eDP-1\")} ext && /Enabled: no/{found=1} END{exit !found}"; then for o in $(umbriel outputs | awk "/^[^ ]/ && \$1 != \"eDP-1\" {print \$1}"); do umbriel msg output-enable "$o"; done; else for o in $(umbriel outputs | awk "/^[^ ]/ && \$1 != \"eDP-1\" {print \$1}"); do umbriel msg output-disable "$o"; done; fi' ''', allow_when_locked = true, repeat = false }
+
 
 # Window Management & Focus
 "Mod+Q" = { action = "window-close", repeat = false }
