@@ -63,7 +63,7 @@ let
     #jellyfin-desktop
     gnome-calculator
     element-desktop
-    discord
+    vesktop
     orca-slicer
   ];
 in
