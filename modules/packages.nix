@@ -50,7 +50,7 @@ let
   ];
 
   appsPackages = with pkgs; [
-    #bitwarden-desktop
+    bitwarden-desktop
     yubioath-flutter
     vscodium
     signal-desktop
