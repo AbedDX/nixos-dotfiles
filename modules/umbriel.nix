@@ -37,57 +37,18 @@ in
       gvfs
     ];
 
-        # Declarative Noctalia Greeter (/var/lib/noctalia-greeter/greeter.toml)
-    services.displayManager.noctalia-greeter = {
+    services.greetd = {
       enable = true;
-      passwordlessSyncUsers = [ "abeddx" ];
       settings = {
-        session.default = "umbriel";
-        user.default = "abeddx";
-
-        appearance = {
-          scheme = "Synced";
-          theme_mode = "dark";
-          password_style = "default";
-          hide_logo = true;
-          power_buttons_position = "bottom-right";
-          scheme_selector_position = "top-right";
-          wallpaper = {
-            fill_color = "#000000";
-            fill_mode = "fit";
-          };
-        };
-
-        clock = {
-          enabled = true;
-          position = "above-panel";
-          time_format = "{:%H:%M}";
-          date_format = "%A, %x";
-          time_font_size = 48;
-          date_font_size = 14;
-        };
-
-        cursor = {
-          theme = "BreezeX-RosePine-Linux";
-          size = 24;
-          path = pkgs.rose-pine-cursor;
-        };
-
-        keyboard = {
-          layout = config.services.xserver.xkb.layout;
-          variant = config.services.xserver.xkb.variant;
-          numlock = false;
-        };
-
-        idle.timeout = 300;
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd umbriel";
+        user = "greeter";
+      };
+       initial_session = {
+         command = "umbriel";
+         user = "abeddx";
+       };
       };
     };
-    security.polkit.extraConfig = ''
-    polkit.addRule(function(action, subject) {
-    if (action.id == "org.noctalia.greeter.sync-appearance" && subject.user == "abeddx") {
-      return polkit.Result.YES;
-      }
-      });
-    '';
   };
 }

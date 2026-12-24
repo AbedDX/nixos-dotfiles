@@ -3,7 +3,7 @@ order = [ "default" ]
 
     [bar.default]
     background_opacity = 0.7999999821186066
-    center = [ "workspaces", "notifications" ]
+    center = [ "workspaces", "bar_2", "notifications" ]
     contact_shadow = true
     end = [ "clipboard", "nix-monitor", "bar", "clock", "volume", "brightness", "battery", "session" ]
     layer = "top"
@@ -179,7 +179,7 @@ auto_hide = true
 enabled = true
 icon_size = 35
 launcher_position = "end"
-pinned = [ "app.zen_browser.zen", "com.mitchellh.ghostty", "codium" ]
+pinned = [ "app.zen_browser.zen", "com.mitchellh.ghostty", "codium", "vesktop" ]
 radius = 80
 reserve_space = false
 show_dots = true
@@ -191,6 +191,7 @@ auto_locate = false
 [lockscreen]
 blurred_desktop = true
 edge_smoothness = 0.2799999937415123
+fingerprint = false
 tint_color = "#000000"
 
 [lockscreen_widgets]
@@ -406,8 +407,12 @@ wallpaper_dir = "/home/abeddx/Pictures/Wallpapers"
 [plugin_settings."avivbintangaringga/nix-monitor"]
 update_command = "cd ~/.dotfiles && nix flake update --commit-lock-file && sudo nixos-rebuild switch --flake .#episodecode"
 
+[plugin_settings."rylos/tailnet"]
+hide_offline = true
+taildrop_dir = "/home/abeddx/Downloads"
+
 [plugins]
-enabled = [ "adam-gassem/pomodoro-heatmap", "avivbintangaringga/nix-monitor", "crian/layout-workspaces" ]
+enabled = [ "adam-gassem/pomodoro-heatmap", "avivbintangaringga/nix-monitor", "rylos/tailnet" ]
 
 [shell]
 avatar_path = "/home/abeddx/.dotfiles/pics/pfps/Abeddx.png"
@@ -455,12 +460,13 @@ wallpaper_scheme = "vibrant"
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "luciole", "qt", "umbriel" ]
 
 [wallpaper]
+directory = "/home/abeddx/Pictures/Wallpapers"
 fill_color = "#000000"
 fill_mode = "stretch"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/abeddx/Pictures/Wallpapers/1185563_preview.jpeg"
+    path = "/home/abeddx/Pictures/Wallpapers/wallhaven-zp5lkv.jpg"
 
     [wallpaper.last]
     path = "/home/abeddx/Pictures/Wallpapers/wallhaven-zp5lkv.jpg"
@@ -475,7 +481,7 @@ transition_on_startup = true
     fill_color = "#000000"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/abeddx/Pictures/Wallpapers/wallhaven-3z6ylv.jpg"
+    path = "/home/abeddx/Pictures/Wallpapers/wallhaven-zp5lkv.jpg"
 
     [wallpaper.monitors.DVI-I-2]
     path = "/home/abeddx/Pictures/Wallpapers/wallhaven-zp5lkv.jpg"
@@ -491,6 +497,10 @@ transition_on_startup = true
 
 [widget.bar]
 type = "prponkshe/umbriel-displays:bar"
+
+[widget.bar_2]
+show_count = false
+type = "rylos/tailnet:bar"
 
 [widget.brightness]
 enabled = false
@@ -541,6 +551,7 @@ type = "adam-gassem/pomodoro-heatmap:widget"
 active_pill_size = 1.0
 anchor = true
 focused_output_only = true
+font_scale = 0.98
 hide_when_empty = true
 interactive = false
 style = "focus_hint"
