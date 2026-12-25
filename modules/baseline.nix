@@ -55,7 +55,7 @@ in
       };
     };
 
-    hardware.enableAllFirmware = true;
+    hardware.enableRedistributableFirmware = true;
 
     networking.networkmanager.enable = true;
 
