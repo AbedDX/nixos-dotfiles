@@ -207,7 +207,6 @@ opacity = 0.85
 [[window_rule]]
 match.app_id = "^com.mitchellh.ghostty$"
 opacity = 1
-blur=true
 
 [[window_rule]]
 match.app_id = "dev.noctalia.luciole"

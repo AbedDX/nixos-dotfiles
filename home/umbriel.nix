@@ -7,7 +7,7 @@
 }:
 let
   umbrielConfig =
-    if hostName == "daxcodedeck" then
+    if hostName == "episodecode" then
       ../config/umbriel/config.laptop.toml
     else
       ../config/umbriel/config.desktop.toml;
