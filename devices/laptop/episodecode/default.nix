@@ -27,7 +27,7 @@
   ];
 
   # hostname
-  networking.hostName = "daxcodedeck";
+  networking.hostName = "episodecode";
   # kernel
   boot.kernelParams = ["mem_sleep_default=deep"];
 
