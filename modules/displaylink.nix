@@ -8,7 +8,7 @@ in
     lib.mkEnableOption "DisplayLink support";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ pkgs.displaylink ];
     services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
+    systemd.services.dlm.serviceConfig.TimeoutStopSec = "5s";
   };
 }
