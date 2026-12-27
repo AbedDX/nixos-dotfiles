@@ -54,6 +54,7 @@ in
     "ghostty/config".source = ../config/ghostty/tokyo-night.ghostty;
     "noctalia/settings.toml".source = ../config/noctalia/settings.toml;
     "luciole/config.toml".source = ../config/noctalia/luciole/config.toml;
+    "noctalia/greeter/settings.toml".source = ../config/noctalia/greeter/settings.toml;
   };
 
   home.pointerCursor = {

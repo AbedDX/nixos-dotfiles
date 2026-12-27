@@ -1,0 +1,28 @@
+[session]
+default = "umbriel"
+
+[user]
+default = "abeddx"
+
+[appearance]
+scheme = "Synced"
+theme_mode = "dark"
+hide_logo = true
+
+[clock]
+enabled = true
+position = "top-center"
+time_font_size = 48
+date_font_size = 14
+
+[cursor]
+theme = "BreezeX-RosePine-Linux"
+size = 24
+
+[keyboard]
+layout = "fi"
+variant = "nodeadkeys"
+
+[output]
+name = "Acer Technologies X34 GS 0x209014C2"
+use_synced_settings = true

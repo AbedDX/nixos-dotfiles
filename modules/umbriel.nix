@@ -35,35 +35,14 @@ in
       mpvpaper
       gvfs
     ];
-
     services.displayManager.noctalia-greeter = {
       enable = true;
       package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
       passwordlessSyncUsers = [ "abeddx" ];
-      settings = {
-        session.default = "umbriel";
-        user.default = "abeddx";
-        appearance = {
-          scheme = "Synced";
-          theme_mode = "dark";
-          hide_logo = true;
-        };
-        clock = {
-          enabled = true;
-          position = "top-center";
-          time_font_size = 48;
-          date_font_size = 14;
-        };
-        cursor = {
-          theme = "BreezeX-RosePine-Linux";
-          size = 24;
-          path = pkgs.rose-pine-cursor;
-        };
-        keyboard = {
-          layout = config.services.xserver.xkb.layout;
-          variant = config.services.xserver.xkb.variant;
-        };
-        output.use_synced_settings = true;
+      settings = lib.recursiveUpdate
+      (builtins.fromTOML (builtins.readFile ../config/noctalia/greeter/settings.toml))
+      {
+        cursor.path = pkgs.rose-pine-cursor;
       };
     };
   };
