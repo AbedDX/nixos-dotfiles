@@ -11,7 +11,7 @@
   home = {
     username = "abeddx";
     homeDirectory = "/home/abeddx";
-    stateVersion = "25.11";
+    stateVersion = "26.11";
   };
 
   programs.git = {

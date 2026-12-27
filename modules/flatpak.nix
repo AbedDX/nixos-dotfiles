@@ -95,6 +95,7 @@ in
       flatpakDir = cfg.flatpakDir;
       alwaysRunOnActivation = cfg.alwaysRunOnActivation;
       onCalendar = "weekly";
+      runWithoutGui = true;
 
       # optional hooks
       preRemotesCommand = "";

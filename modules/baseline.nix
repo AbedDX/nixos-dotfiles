@@ -28,7 +28,7 @@ in
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
       };
-      kernelPackages = pkgs.linuxPackages_latest;
+      kernelPackages = pkgs.linuxPackages;
       kernelModules = [ "uvcvideo" ];
     };
 
@@ -55,7 +55,7 @@ in
       };
     };
 
-    hardware.enableAllFirmware = true;
+    hardware.enableAllFirmware = false;
     hardware.enableRedistributableFirmware = true;
 
     networking.networkmanager.enable = true;

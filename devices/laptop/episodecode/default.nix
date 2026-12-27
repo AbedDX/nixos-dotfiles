@@ -15,7 +15,7 @@
     ../../../modules/umbriel.nix
     #../../../modules/hypr.nix #     <-- hyprland environment
     #../../../modules/gnome.nix #    <-- gnome environemt
-    ##../../../modules/kde.nix
+    #../../../modules/kde.nix
     #../../../modules/xfce.nix #    <-- xfce environment
     ../../../modules/nixvim.nix
     ../../../modules/packages.nix
@@ -35,10 +35,12 @@
     substituters = [
       "https://cache.nixos.org"
       "https://noctalia.cachix.org"
+       "https://devenv.cachix.org"
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
     ];
   };
 

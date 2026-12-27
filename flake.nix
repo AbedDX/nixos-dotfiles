@@ -25,7 +25,7 @@
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-};
+      };
 
     agenix = {
       url = "github:ryantm/agenix";
@@ -44,6 +44,9 @@
     tailscale = {
     url = "github:nixos/nixpkgs/nixos-unstable";
     };
+
+    devenv.url = "github:cachix/devenv";
+
   };
 
   outputs =
@@ -61,6 +64,7 @@
       flatpaks,
       disko,
       tailscale,
+      devenv,
       ...
     }@inputs:
     let

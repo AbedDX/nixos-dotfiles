@@ -41,11 +41,7 @@ let
   ];
 
   devPackages = with pkgs; [
-    devenv
-    rustup
-    cargo
-    gcc
-    rustlings
+    inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.default
     distrobox
   ];
 
