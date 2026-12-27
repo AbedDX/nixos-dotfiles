@@ -26,3 +26,5 @@ variant = "nodeadkeys"
 [output]
 name = "Acer Technologies X34 GS 0x209014C2"
 use_synced_settings = true
+layout = "Acer Technologies XB273U V3 S422074024205:0,0; Acer Technologies X34 GS 0x209014C2:2560,0; Chimei Innolux Corporation 0x1394:6000,0"
+scales = "Acer Technologies XB273U V3 S422074024205:1; Acer Technologies X34 GS 0x209014C2:1; Chimei Innolux Corporation 0x1394:1"
