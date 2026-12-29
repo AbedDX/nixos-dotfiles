@@ -28,8 +28,9 @@
 
   # hostname
   networking.hostName = "episodecode";
-  # kernel
-  boot.kernelParams = ["mem_sleep_default=deep"];
+  boot.extraModprobeConfig = ''
+  options snd_hda_intel power_save=0 power_save_controller=N
+  '';
 
   nix.settings = {
     substituters = [

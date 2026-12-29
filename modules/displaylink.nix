@@ -12,5 +12,6 @@ in
     systemd.services.dlm = {
       serviceConfig.TimeoutStopSec = "5s";
     };
+    systemd.services.sleep-actions.serviceConfig.TimeoutStartSec = "5s";
   };
 }

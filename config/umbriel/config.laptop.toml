@@ -6,24 +6,7 @@ files = []
 files = ["/home/abeddx/.config/umbriel/noctalia.toml"]
 
 [general]
-autostart = [
-    "noctalia",
-    '''sh -c '
-    last=""
-    while true; do
-      state=$(awk "{print \$2}" /proc/acpi/button/lid/*/state)
-      if [ "$state" != "$last" ]; then
-        if [ "$state" = "closed" ]; then
-          umbriel msg output-disable eDP-1
-        else
-          umbriel msg output-enable eDP-1
-        fi
-        last="$state"
-      fi
-      sleep 1
-    done
-  ' ''',
-]
+autostart = ["noctalia"]
 xwayland = true
 show_cheatsheet = false
 
