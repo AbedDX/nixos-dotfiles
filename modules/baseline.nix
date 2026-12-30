@@ -13,17 +13,37 @@ in
   options.workstation.baseline.enable = lib.mkEnableOption "Baseline workstation configuration";
 
   config = lib.mkIf cfg.enable {
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
 
+    nix = {
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        auto-optimise-store = true;
+      };
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 7d";
+      };
+    };
+    
     nixpkgs.config.allowUnfree = true;
 
     boot = {
       loader = {
-        systemd-boot.enable = true;
+        systemd-boot.enable = false;
         efi.canTouchEfiVariables = true;
+        grub = {
+          enable = true;
+          devices = [ "nodev" ];
+          efiSupport = true;
+          configurationName = "NixOS";
+          extraPrepareConfig = ''
+            ${pkgs.gnused}/bin/sed -i "0,/^menuentry 'NixOS[^']*'/s//menuentry 'NixOS'/" /boot/grub/grub.cfg
+          '';
+        };
       };
       kernelPackages = pkgs.linuxPackages;
       kernelModules = [ "uvcvideo" ];
@@ -34,14 +54,7 @@ in
 
     networking.networkmanager.enable = true;
 
-    nix ={
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
-        };
-      settings.auto-optimise-store = true;
-    };
+    
 
     time.timeZone = "Europe/Helsinki";
 
@@ -144,4 +157,5 @@ in
 
     system.stateVersion = "26.11";
   };
+  
 }
