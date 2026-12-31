@@ -6,7 +6,10 @@ files = []
 files = ["/home/abeddx/.config/umbriel/noctalia.toml"]
 
 [general]
-autostart = ["noctalia"]
+autostart = [
+    "noctalia",
+    "sh -c 'grep -q closed /proc/acpi/button/lid/LID*/state 2>/dev/null && sleep 1 && umbriel msg output-disable eDP-1'"
+]
 xwayland = true
 show_cheatsheet = false
 
