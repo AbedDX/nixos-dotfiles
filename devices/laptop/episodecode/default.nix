@@ -75,8 +75,8 @@
       packages = [
         "flathub:app/app.zen_browser.zen//stable"
         "flathub:app/com.github.tchx84.Flatseal//stable"
+        "flatpark:app/io.github.bherbruck.SolidCraft//stable"
         "flatpark:app/ai.storyteller.figcraft//stable"
-        "flatpark:app/ai.storyteller.cadcraft//stable"
         "flatpark:app/ai.storyteller.pdfcraft//stable"
         "flatpark:app/ai.storyteller.wordcraft//stable"
         "flatpark:app/ai.storyteller.deckcraft//stable"
